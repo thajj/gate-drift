@@ -13,8 +13,8 @@ jobs:
         python: ['3.10', '3.12', '3.14']
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests -v
@@ -22,8 +22,8 @@ jobs:
   real-history:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Test the validation runner
@@ -32,7 +32,7 @@ jobs:
         run: python scripts/fetch_validation_history.py
       - name: Verify findings and source addresses
         run: python scripts/validate_history.py --repos-root .validation-repos --output validation-ci.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: real-history-results
